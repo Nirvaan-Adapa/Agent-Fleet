@@ -1,0 +1,15 @@
+# Render blueprint for the backend API. Push this repo, then in Render:
+#   New + → Blueprint → pick this repo. Render reads this file.
+services:
+  - type: web
+    name: agent-fleet-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run serve
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false # set this secret in the Render dashboard
+      - key: SPEND_CAP_USD
+        value: "5"
+    # Render injects PORT automatically; the server reads process.env.PORT.

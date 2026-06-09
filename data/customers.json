@@ -1,0 +1,12 @@
+[
+  { "customer_id": "C01", "name": "Jane Smith", "email": "jane.smith@email.com" },
+  { "customer_id": "C02", "name": "Marcus Lee", "email": "marcus.lee@email.com" },
+  { "customer_id": "C03", "name": "Priya Nair", "email": "priya.nair@email.com" },
+  { "customer_id": "C04", "name": "Tom Becker", "email": "tom.becker@email.com" },
+  { "customer_id": "C05", "name": "Sara Okoro", "email": "sara.okoro@email.com" },
+  { "customer_id": "C06", "name": "Diego Alvarez", "email": "diego.alvarez@email.com" },
+  { "customer_id": "C07", "name": "Lena Fischer", "email": "lena.fischer@email.com" },
+  { "customer_id": "C08", "name": "Yuki Tanaka", "email": "yuki.tanaka@email.com" },
+  { "customer_id": "C09", "name": "Omar Haddad", "email": "omar.haddad@email.com" },
+  { "customer_id": "C10", "name": "Marcus Lee", "email": "m.lee.2@email.com" }
+]

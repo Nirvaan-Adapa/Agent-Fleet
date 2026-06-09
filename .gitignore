@@ -1,0 +1,28 @@
+# ── Dependencies ─────────────────────────────────────────────
+node_modules/
+web/node_modules/
+
+# ── Build output ─────────────────────────────────────────────
+dist/
+web/dist/
+
+# ── Secrets / environment (CRITICAL — holds your API key) ────
+.env
+.env.local
+.env.*.local
+
+# ── Per-session uploads & generated runtime data ─────────────
+uploads/
+*.jsonl          # refunds / escalations / reflections logs
+memory.md        # long-term memory written at runtime
+.transcript.json # orchestrator transcript snapshots
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# ── Editor / OS ──────────────────────────────────────────────
+.DS_Store
+.vscode/
+.idea/

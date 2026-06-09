@@ -1,0 +1,54 @@
+Nirvaan Adapa
+Education
+Georgia Institute of Technology Aug 2022 – May 2026
+Bachelor of Science in Computer Science Atlanta, GA
+Relevant Coursework
+• Data Structures &
+Algorithms
+• Object Oriented
+Programming
+• Mobile & Ubiquitous
+Computing
+• Computer Org &
+Programming
+Technical Skills
+Languages: Python, Java, C, C++, C#, HTML, CSS, Assembly, SQL, Kotlin, OpenGL, GLSL, TypeScript
+Developer Tools: React JS, Spring Boot, Spring MVC, Spring Data JPA, Docker, Postgres DB, Papertrail, Testflight
+Technologies/Frameworks: Visual Studio Code, IntelliJ, Android Studio, Git, Gitbash, Github, Jupyter Notebook,
+Express, Tailwind, Excel
+Experience
+Technical Intern | Ome Kitchen, Atlanta, GA September 2024 – August 2025
+• Led QA for IoT-enabled smart stove knobs; designed and ran 60+ functional and edge-case tests with a 95% pass rate,
+surfacing 12 critical issues pre-pilot and contributing to a 0% safety-incident rate during initial rollout.
+• Collaborated across hardware, firmware, and mobile teams; analyzed over 200k logs via Papertrail, improving diagnosis
+speed by 40% and reducing bug reopen rate.
+• Managed 8 TestFlight builds for 40 active testers; helped uncover 10 major bugs and edge cases, reducing app crash rate
+1-2% and improving startup time by 18%.
+• Wrote Python + XCTest automation scripts for 25+ scenarios, covering 60% of regression tests and cutting manual
+testing time per cycle from 8 hours to 3 hours.
+Time Sheet Service System | Logic Planet, Marietta, GA May 2023 – August 2023
+• Built four Spring Boot microservices (User, Time Sheet, Project, Invoice) with 15 REST endpoints and 75% unit test
+coverage; containerized services for testing and UAT.
+• Integrated Spring Cloud Gateway with JWT-based auth; reduced client round trips by 30% and lowered average API
+latency by 20%.
+• Optimized Spring Data JPA/PostgreSQL performance by adding 4 Flyway migrations, eliminating N+1 issues and
+improving query latency by 35%.
+• Developed a responsive React.js UI with 8 screens; reduced page load time by 25% and simplified time sheet submission
+workflow.
+Projects
+WriteTrack: Real-Time Anti-Cheating Software | React, TypeScript, Express, PostgreSQL Jan 2025 – Apr 2025
+• Developed a full-stack SaaS platform to detect AI-assisted writing using real-time keystroke analytics and machine
+learning for academic integrity.
+• Implemented role-based authentication, Boosted Decision Tree (XGBoost) models for anomaly detection, and
+FERPA/COPPA/GDPR-compliant data handling.
+• Built a responsive React + Tailwind frontend with dashboards visualizing keystroke patterns and AI likelihood scores;
+optimized backend with query caching and debouncing.
+College Scheduler App | Java, Kotlin, Android Studio Jan 2024 – Feb 2024
+• Developed an Android app for academic planning, featuring class, assignment, and exam management tools.
+• Designed an intuitive interface with Class and Exam Views to enhance task tracking and organization for students.
+• Implemented to-do lists and assignment sorting functionality, improving study schedule management.
+Leadership / Extracurricular
+BSA Eagle Scout August 2021 - January 2022
+• Organized and led a 6-month service project to assemble and distribute 200 hygiene kits for those in need through MUST
+Ministries.
+• Managed volunteer teams, demonstrating leadership, project planning, and community engagement.

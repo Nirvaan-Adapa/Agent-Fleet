@@ -1,0 +1,26 @@
+Senior Frontend Engineer — CloudScale Inc.
+
+ABOUT THE ROLE
+We're looking for a Senior Frontend Engineer to lead development of our
+customer-facing analytics platform. You'll work across the stack and own
+features end to end.
+
+REQUIRED SKILLS
+- Minimum a Bachelor's degree in Computer Science
+- Expert in React and TypeScript
+- Experience with GraphQL APIs
+- Containerization with Docker
+- CI/CD pipelines (GitHub Actions or similar)
+- AWS cloud services
+- Strong testing discipline (unit + end-to-end)
+
+NICE TO HAVE
+- Experience with Next.js
+- Familiarity with data visualization libraries (D3, Recharts)
+- Accessibility (WCAG) experience
+
+WHAT YOU'LL DO
+- Architect and build new analytics features in React + TypeScript
+- Design and consume GraphQL APIs
+- Set up and maintain CI/CD pipelines
+- Mentor junior engineers
