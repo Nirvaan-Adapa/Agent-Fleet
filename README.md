@@ -18,6 +18,18 @@ Built as a hands-on tour of production agent engineering: the agent loop, tool u
 
 An **orchestrator** classifies each message (cheap Haiku call) and routes it — *delegating* to one-shot agents or *handing off* to stateful ones (e.g. support keeps its verification state across turns).
 
+## Bring your own data
+
+Every agent works out-of-the-box on bundled sample data, and **all five** switch to your data the moment you upload it (mid-session uploads apply on the very next message). Filenames are how agents find their data:
+
+| Agent | Upload | Notes |
+|-------|--------|-------|
+| 💻 Codebase | any code/text files | explores whatever you upload |
+| 📄 Resume | anything named `*resume*`/`*cv*` + `*job*`/`*jd*` | PDF supported; JD can be pasted in the UI |
+| 📊 Analytics | `orders.json` or `orders.xlsx` | schema is derived from *your* columns |
+| 🎧 Support | `orders.json` + `customers.json` | refund log replays, so refund state survives restarts |
+| 🗓️ Dashboard | `sleep.json`, `tasks.json`, `calendar.json` | any subset — the rest falls back to samples |
+
 ## Architecture
 
 ```

@@ -1,0 +1,5 @@
+[
+  { "time": "10:00", "title": "Team standup", "duration_min": 15 },
+  { "time": "13:00", "title": "1:1 with manager", "duration_min": 30 },
+  { "time": "15:30", "title": "Dentist appointment", "duration_min": 60 }
+]

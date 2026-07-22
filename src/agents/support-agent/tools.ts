@@ -79,26 +79,54 @@ export const toolSchemas: Anthropic.Tool[] = [
 ];
 
 /**
- * Per-session stateful executor. Loads this session's data from its workspace
- * (or bundled sample), and keeps verification state private to this session.
+ * Per-session stateful executor. Keeps verification state private to this
+ * session. Data is loaded FRESH on every call (the session caches its agent
+ * handler, so loading lazily means customers.json / orders.json uploaded
+ * mid-session take effect on the next message). Refund state is persisted in
+ * refunds.jsonl and replayed on load — so it survives reloads AND restarts.
  */
 export function makeExecuteTool(workspace: string): (name: string, input: any) => string {
-  const ORDERS: Order[] = JSON.parse(
-    fs.readFileSync(resolveDataFile(workspace, "orders.json", "data", "orders.json"), "utf-8")
-  );
-  const CUSTOMERS: Customer[] = JSON.parse(
-    fs.readFileSync(resolveDataFile(workspace, "customers.json", "data", "customers.json"), "utf-8")
-  );
+  function loadCustomers(): Customer[] {
+    return JSON.parse(
+      fs.readFileSync(resolveDataFile(workspace, "customers.json", "data", "customers.json"), "utf-8")
+    );
+  }
+
+  function loadOrders(): Order[] {
+    const orders: Order[] = JSON.parse(
+      fs.readFileSync(resolveDataFile(workspace, "orders.json", "data", "orders.json"), "utf-8")
+    );
+    // Replay this session's refund log so already-refunded orders stay refunded.
+    const refundsFile = path.join(workspace, "refunds.jsonl");
+    if (fs.existsSync(refundsFile)) {
+      const refunded = new Set(
+        fs
+          .readFileSync(refundsFile, "utf-8")
+          .split("\n")
+          .filter(Boolean)
+          .map((line) => {
+            try {
+              return JSON.parse(line).order_id as string;
+            } catch {
+              return null;
+            }
+          })
+          .filter(Boolean)
+      );
+      for (const o of orders) if (refunded.has(o.order_id)) o.refunded = true;
+    }
+    return orders;
+  }
 
   const state: { verifiedCustomerId: string | null } = { verifiedCustomerId: null };
 
   function findCustomer(name: string): string {
-    const matches = CUSTOMERS.filter((c) => c.name.toLowerCase().includes(name.toLowerCase()));
+    const matches = loadCustomers().filter((c) => c.name.toLowerCase().includes(name.toLowerCase()));
     return JSON.stringify({ match_count: matches.length, matches });
   }
 
   function verifyCustomer(customer_id: string, email: string): string {
-    const c = CUSTOMERS.find(
+    const c = loadCustomers().find(
       (x) => x.customer_id === customer_id && x.email.toLowerCase() === email.toLowerCase()
     );
     if (!c) {
@@ -109,13 +137,13 @@ export function makeExecuteTool(workspace: string): (name: string, input: any) =
   }
 
   function lookupOrder(order_id: string): string {
-    const order = ORDERS.find((o) => o.order_id === order_id);
+    const order = loadOrders().find((o) => o.order_id === order_id);
     if (!order) return JSON.stringify({ found: false, reason: `Order ${order_id} not found.` });
     return JSON.stringify({ found: true, order });
   }
 
   function processRefund(order_id: string): string {
-    const order = ORDERS.find((o) => o.order_id === order_id);
+    const order = loadOrders().find((o) => o.order_id === order_id);
     if (!order) return JSON.stringify({ success: false, reason: `Order ${order_id} not found.` });
 
     if (state.verifiedCustomerId === null) {
@@ -131,7 +159,8 @@ export function makeExecuteTool(workspace: string): (name: string, input: any) =
       return JSON.stringify({ success: false, reason: `Refund of $${order.amount} exceeds the $${REFUND_LIMIT} limit and must be escalated to a human.` });
     }
 
-    order.refunded = true;
+    // Persist the refund by appending to the log — loadOrders() replays it, so
+    // the order stays refunded on every future load (no in-memory mutation).
     fs.mkdirSync(workspace, { recursive: true });
     const entry =
       JSON.stringify({

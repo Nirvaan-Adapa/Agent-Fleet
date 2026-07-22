@@ -1,0 +1,7 @@
+[
+  { "task": "Finish certification study block", "priority": "high", "due": "today" },
+  { "task": "Review teammate's PR", "priority": "high", "due": "today" },
+  { "task": "Submit expense report", "priority": "medium", "due": "today" },
+  { "task": "Plan Q3 roadmap", "priority": "low", "due": "next week" },
+  { "task": "Call dentist", "priority": "low", "due": "overdue" }
+]

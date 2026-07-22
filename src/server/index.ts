@@ -8,7 +8,21 @@ import { PDFParse } from "pdf-parse";
 import * as XLSX from "xlsx";
 import { Orchestrator } from "../orchestrator/orchestrator.js";
 import { PROJECT_ROOT } from "../core/workspace.js";
-import { requestContext, getUsage } from "../core/client.js";
+import { requestContext, getUsage, isTransientApiError } from "../core/client.js";
+
+// Maps raw API/SDK failures to something a demo audience should actually read
+// (the raw error is still logged server-side for debugging).
+function friendlyError(err: unknown): { httpStatus: number; message: string } {
+  const status = (err as any)?.status as number | undefined;
+  const msg = err instanceof Error ? err.message : String(err);
+  if (status === 401)
+    return { httpStatus: 401, message: "That API key was rejected — double-check it (or clear it to use the demo key)." };
+  if (status === 429)
+    return { httpStatus: 429, message: "Rate limit reached — give it a few seconds and try again." };
+  if (isTransientApiError(err))
+    return { httpStatus: 503, message: "The model is a bit overloaded right now — please try again in a moment." };
+  return { httpStatus: 500, message: msg };
+}
 
 // Protects the SERVER's own API key when users haven't supplied their own (BYOK).
 const SPEND_CAP_USD = Number(process.env.SPEND_CAP_USD) || 5;
@@ -77,6 +91,15 @@ async function ingestFile(tempPath: string, originalName: string, workspace: str
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+app.get("/", (_req, res) =>
+  res.json({
+    service: "agent-fleet-api",
+    status: "ok",
+    health: "/api/health",
+    endpoints: ["/api/session", "/api/chat", "/api/chat/stream", "/api/upload", "/api/workspace/:id"],
+  })
+);
 
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
 
@@ -147,7 +170,8 @@ app.post("/api/chat", async (req, res) => {
     res.json({ sessionId: s.id, ...result, usage: getUsage() });
   } catch (err) {
     console.error("chat error:", err);
-    res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    const f = friendlyError(err);
+    res.status(f.httpStatus).json({ error: f.message });
   }
 });
 
@@ -179,7 +203,7 @@ app.post("/api/chat/stream", async (req, res) => {
     send("done", { sessionId: s.id, ...result, usage: getUsage() });
   } catch (err) {
     console.error("stream error:", err);
-    send("error", { error: err instanceof Error ? err.message : String(err) });
+    send("error", { error: friendlyError(err).message });
   }
   res.end();
 });

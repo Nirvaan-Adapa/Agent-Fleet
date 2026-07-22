@@ -92,12 +92,14 @@ function agentLabel(name?: string): string {
   return m ? `${m.emoji} ${m.label}` : `🤖 ${name}`;
 }
 
-// Mirrors the resume agent's detection so the UI shows what it'll match.
+// Mirrors the agents' filename detection so the UI shows what each upload feeds.
 function fileTag(name: string): string | null {
   const lc = name.toLowerCase();
   if (lc.includes("resume") || lc.includes("cv")) return "résumé";
   if (lc.includes("job") || lc.includes("jd") || lc.includes("description")) return "job desc";
+  if (lc.includes("customers")) return "support";
   if (lc.includes("orders")) return "dataset";
+  if (lc.includes("sleep") || lc.includes("tasks") || lc.includes("calendar")) return "dashboard";
   if (lc === "memory.md") return "memory";
   return null;
 }
@@ -223,6 +225,11 @@ export default function App() {
             + Upload files
             <input type="file" multiple onChange={handleUpload} hidden />
           </label>
+          <p className="muted small">
+            Name files so agents find them: <b>orders</b>.json/.xlsx (analytics + support),{" "}
+            <b>customers</b>.json (support), <b>sleep</b>/<b>tasks</b>/<b>calendar</b>.json (dashboard),
+            anything with <b>resume</b> or <b>job</b> in the name (resume match). Code files: any name.
+          </p>
           <ul className="files">
             {files.length === 0 && <li className="muted">No uploads yet — using sample data.</li>}
             {files.map((f) => {

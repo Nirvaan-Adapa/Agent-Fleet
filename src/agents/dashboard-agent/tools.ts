@@ -1,31 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
 import type Anthropic from "@anthropic-ai/sdk";
+import { resolveDataFile } from "../../core/workspace.js";
 
-// READ tools — mock data (in a real app these call Oura/Calendar/Todoist APIs).
-function getSleepData(): string {
-  return JSON.stringify({
-    last_night: { hours: 6.5, quality: "fair", deep_sleep_hours: 1.2, awakenings: 3 },
-    week_average_hours: 6.8,
-    target_hours: 7.5,
-    note: "Below your 7.5h target for 4 nights running — energy may be lower today.",
-  });
-}
-function getTasks(): string {
-  return JSON.stringify([
-    { task: "Finish certification study block", priority: "high", due: "today" },
-    { task: "Review teammate's PR", priority: "high", due: "today" },
-    { task: "Submit expense report", priority: "medium", due: "today" },
-    { task: "Plan Q3 roadmap", priority: "low", due: "next week" },
-    { task: "Call dentist", priority: "low", due: "overdue" },
-  ]);
-}
-function getCalendar(): string {
-  return JSON.stringify([
-    { time: "10:00", title: "Team standup", duration_min: 15 },
-    { time: "13:00", title: "1:1 with manager", duration_min: 30 },
-    { time: "15:30", title: "Dentist appointment", duration_min: 60 },
-  ]);
+// READ tools — resolved fresh on EVERY call: if the user uploaded their own
+// sleep.json / tasks.json / calendar.json into the session workspace, that
+// wins; otherwise we fall back to the bundled samples in data/. Reading
+// per-call (not at agent creation) means an upload mid-session is picked up
+// immediately, even though the session caches its agent handler.
+function readData(workspace: string, filename: string): string {
+  const file = resolveDataFile(workspace, filename, "data", filename);
+  return fs.readFileSync(file, "utf-8");
 }
 
 const noInput = { type: "object" as const, properties: {}, required: [] as string[] };
@@ -35,18 +20,22 @@ export const toolSchemas: Anthropic.Tool[] = [
     name: "get_sleep_data",
     description:
       "Returns the user's recent sleep data (last night + weekly average vs target). " +
-      "Use this to gauge the user's likely energy level when planning their day.",
+      "Use this to gauge the user's likely energy level when planning their day. " +
+      "Reads the user's uploaded sleep.json if present, else sample data.",
     input_schema: noInput,
   },
   {
     name: "get_tasks",
     description:
-      "Returns the user's current to-do list with priority and due date for each task.",
+      "Returns the user's current to-do list with priority and due date for each task. " +
+      "Reads the user's uploaded tasks.json if present, else sample data.",
     input_schema: noInput,
   },
   {
     name: "get_calendar",
-    description: "Returns today's calendar events with times and durations.",
+    description:
+      "Returns today's calendar events with times and durations. " +
+      "Reads the user's uploaded calendar.json if present, else sample data.",
     input_schema: noInput,
   },
   {
@@ -62,7 +51,8 @@ export const toolSchemas: Anthropic.Tool[] = [
   },
 ];
 
-// Per-session executor: the WRITE tool now saves into this session's workspace.
+// Per-session executor: reads resolve against this session's workspace, and
+// the WRITE tool saves into it.
 export function makeExecuteTool(workspace: string): (name: string, input: any) => string {
   function saveDailyReflection(reflection: string): string {
     if (!reflection || !reflection.trim()) {
@@ -77,11 +67,11 @@ export function makeExecuteTool(workspace: string): (name: string, input: any) =
   return (name: string, input: any): string => {
     switch (name) {
       case "get_sleep_data":
-        return getSleepData();
+        return readData(workspace, "sleep.json");
       case "get_tasks":
-        return getTasks();
+        return readData(workspace, "tasks.json");
       case "get_calendar":
-        return getCalendar();
+        return readData(workspace, "calendar.json");
       case "save_daily_reflection":
         return saveDailyReflection(input.reflection);
       default:

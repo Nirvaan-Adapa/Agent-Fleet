@@ -32,7 +32,7 @@ const filterSchema = {
   type: "object" as const,
   description: "Optional filters to narrow the rows.",
   properties: {
-    status: { type: "string", enum: ["delivered", "shipped", "processing", "cancelled"] },
+    status: { type: "string", description: "Exact status value — call get_schema to see which values exist in this dataset." },
     product: { type: "string" },
     customer: { type: "string", description: "Customer name substring." },
     refunded: { type: "boolean" },
@@ -77,15 +77,19 @@ export const toolSchemas: Anthropic.Tool[] = [
 
 // ── The executor is now per-session: it loads the dataset from the workspace ──
 export function makeExecuteTool(workspace: string): (name: string, input: any) => string {
-  // Use the user's uploaded orders.json if present; else the bundled sample.
-  const ordersFile = resolveDataFile(workspace, "orders.json", "data", "orders.json");
-  const ORDERS: Order[] = JSON.parse(fs.readFileSync(ordersFile, "utf-8"));
+  // Loaded fresh on EVERY tool call — the session caches its agent handler, so
+  // loading here (not at creation) means an orders.json/orders.xlsx uploaded
+  // mid-session is picked up on the very next question.
+  function loadOrders(): Order[] {
+    const ordersFile = resolveDataFile(workspace, "orders.json", "data", "orders.json");
+    return JSON.parse(fs.readFileSync(ordersFile, "utf-8"));
+  }
 
   function applyFilter(rows: Order[], f: Filter = {}): Order[] {
     return rows.filter((r) => {
       if (f.status && r.status !== f.status) return false;
       if (f.product && r.product !== f.product) return false;
-      if (f.customer && !r.customer.toLowerCase().includes(f.customer.toLowerCase())) return false;
+      if (f.customer && !String(r.customer ?? "").toLowerCase().includes(f.customer.toLowerCase())) return false;
       if (f.refunded !== undefined && r.refunded !== f.refunded) return false;
       if (f.min_amount !== undefined && r.amount < f.min_amount) return false;
       if (f.max_amount !== undefined && r.amount > f.max_amount) return false;
@@ -93,30 +97,34 @@ export function makeExecuteTool(workspace: string): (name: string, input: any) =
     });
   }
 
+  // Schema is DERIVED from the loaded rows (not hardcoded), so it stays honest
+  // when the user uploads their own dataset with different columns/values.
   function getSchema(): string {
-    return JSON.stringify({
-      row_count: ORDERS.length,
-      columns: {
-        order_id: "string",
-        customer_id: "string",
-        customer: "string (full name)",
-        product: "string",
-        amount: "number (USD)",
-        status: "string (delivered | shipped | processing | cancelled)",
-        refunded: "boolean",
-        date: "string (YYYY-MM-DD)",
-      },
-      sample_row: ORDERS[0],
-    });
+    const orders = loadOrders();
+    if (orders.length === 0) {
+      return JSON.stringify({ row_count: 0, columns: {}, sample_row: null });
+    }
+    const columns: Record<string, string> = {};
+    for (const key of Object.keys(orders[0])) {
+      const type = typeof (orders[0] as any)[key];
+      if (type === "string") {
+        // Low-cardinality string columns: list the distinct values (great for filters).
+        const distinct = [...new Set(orders.map((r) => String((r as any)[key])))];
+        columns[key] = distinct.length <= 8 ? `string (${distinct.join(" | ")})` : "string";
+      } else {
+        columns[key] = type;
+      }
+    }
+    return JSON.stringify({ row_count: orders.length, columns, sample_row: orders[0] });
   }
 
   function queryOrders(filter: Filter = {}): string {
-    const rows = applyFilter(ORDERS, filter);
+    const rows = applyFilter(loadOrders(), filter);
     return JSON.stringify({ count: rows.length, rows });
   }
 
   function aggregate(args: AggregateArgs): string {
-    const rows = applyFilter(ORDERS, args.filter);
+    const rows = applyFilter(loadOrders(), args.filter);
 
     function compute(set: Order[]): number {
       const field = args.field as keyof Order | undefined;
