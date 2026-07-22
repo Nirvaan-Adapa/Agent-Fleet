@@ -1,0 +1,14 @@
+[
+  { "order_id": "D1001", "customer_id": "K1", "customer": "Ada Lovelace", "product": "Starter Kit", "amount": 129, "status": "delivered", "refunded": false, "date": "2026-07-02", "region": "EU", "channel": "web" },
+  { "order_id": "D1002", "customer_id": "K1", "customer": "Ada Lovelace", "product": "Pro Kit", "amount": 449, "status": "delivered", "refunded": false, "date": "2026-07-05", "region": "EU", "channel": "web" },
+  { "order_id": "D1003", "customer_id": "K1", "customer": "Ada Lovelace", "product": "Enterprise Suite", "amount": 899, "status": "delivered", "refunded": false, "date": "2026-07-08", "region": "EU", "channel": "sales" },
+  { "order_id": "D1004", "customer_id": "K2", "customer": "Alan Turing", "product": "Starter Kit", "amount": 129, "status": "delivered", "refunded": true, "date": "2026-06-28", "region": "UK", "channel": "web" },
+  { "order_id": "D1005", "customer_id": "K2", "customer": "Alan Turing", "product": "Pro Kit", "amount": 449, "status": "shipped", "refunded": false, "date": "2026-07-15", "region": "UK", "channel": "partner" },
+  { "order_id": "D1006", "customer_id": "K3", "customer": "Grace Hopper", "product": "Enterprise Suite", "amount": 899, "status": "delivered", "refunded": false, "date": "2026-07-01", "region": "US", "channel": "sales" },
+  { "order_id": "D1007", "customer_id": "K3", "customer": "Grace Hopper", "product": "Starter Kit", "amount": 129, "status": "cancelled", "refunded": false, "date": "2026-07-12", "region": "US", "channel": "web" },
+  { "order_id": "D1008", "customer_id": "K4", "customer": "Katherine Johnson", "product": "Pro Kit", "amount": 449, "status": "processing", "refunded": false, "date": "2026-07-18", "region": "US", "channel": "web" },
+  { "order_id": "D1009", "customer_id": "K4", "customer": "Katherine Johnson", "product": "Starter Kit", "amount": 129, "status": "delivered", "refunded": false, "date": "2026-07-19", "region": "US", "channel": "partner" },
+  { "order_id": "D1010", "customer_id": "K5", "customer": "Alan Kay", "product": "Pro Kit", "amount": 449, "status": "delivered", "refunded": false, "date": "2026-07-10", "region": "EU", "channel": "partner" },
+  { "order_id": "D1011", "customer_id": "K5", "customer": "Alan Kay", "product": "Starter Kit", "amount": 129, "status": "delivered", "refunded": false, "date": "2026-07-11", "region": "EU", "channel": "web" },
+  { "order_id": "D1012", "customer_id": "K2", "customer": "Alan Turing", "product": "Enterprise Suite", "amount": 899, "status": "delivered", "refunded": false, "date": "2026-07-20", "region": "UK", "channel": "sales" }
+]

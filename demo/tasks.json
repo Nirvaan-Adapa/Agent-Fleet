@@ -1,0 +1,6 @@
+[
+  { "task": "Present Agent Fleet at the showcase", "priority": "high", "due": "today" },
+  { "task": "Prep answers for judges' Q&A", "priority": "high", "due": "today" },
+  { "task": "Post the demo video", "priority": "medium", "due": "today" },
+  { "task": "Update LinkedIn with the project", "priority": "low", "due": "this week" }
+]

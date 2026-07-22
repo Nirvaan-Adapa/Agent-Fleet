@@ -1,0 +1,5 @@
+[
+  { "time": "09:30", "title": "Sound check + projector test", "duration_min": 30 },
+  { "time": "11:00", "title": "Showcase demo slot", "duration_min": 20 },
+  { "time": "14:00", "title": "Networking mixer", "duration_min": 90 }
+]

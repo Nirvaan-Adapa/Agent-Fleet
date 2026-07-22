@@ -1,0 +1,29 @@
+JORDAN RIVERA
+Backend Engineer | jordan.rivera@example.com | github.com/jrivera-dev
+
+SUMMARY
+Backend engineer with 3 years building TypeScript/Node services and, most recently,
+LLM-powered agent systems on the Claude API. Comfortable owning features end to end —
+API design, data modeling, deployment, and monitoring.
+
+EXPERIENCE
+
+Software Engineer — Brightline Labs (2024 – present)
+- Built a multi-agent customer-support automation on the Claude API: tool use,
+  structured JSON output with schema validation, and prompt caching (cut costs 40%)
+- Designed code-enforced safety guardrails for refund workflows (verify-before-act,
+  escalation limits) that held up against prompt-injection red-teaming
+- Connected external tool servers over MCP (Model Context Protocol), gated read-only
+- Shipped Express + Postgres services handling 2M requests/day; added SSE streaming
+
+Junior Developer — Parkside Software (2022 – 2024)
+- Built React dashboards (Vite, hooks) for internal analytics
+- Containerized legacy services with Docker; wrote CI pipelines in GitHub Actions
+- Maintained REST APIs in Node.js; introduced Zod validation across endpoints
+
+SKILLS
+TypeScript, Node.js, Express, React, Claude API, LLM tool use, MCP, prompt
+engineering, Zod, Postgres, Docker, GitHub Actions, SSE/streaming, REST API design
+
+EDUCATION
+B.S. Computer Science — State University (2022)

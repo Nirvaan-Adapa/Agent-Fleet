@@ -1,0 +1,7 @@
+[
+  { "customer_id": "K1", "name": "Ada Lovelace", "email": "ada@lovelace.dev" },
+  { "customer_id": "K2", "name": "Alan Turing", "email": "alan.turing@bletchley.uk" },
+  { "customer_id": "K3", "name": "Grace Hopper", "email": "grace@hopper.dev" },
+  { "customer_id": "K4", "name": "Katherine Johnson", "email": "kj@orbitmech.com" },
+  { "customer_id": "K5", "name": "Alan Kay", "email": "alan.kay@parc.org" }
+]

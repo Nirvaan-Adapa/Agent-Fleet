@@ -1,0 +1,25 @@
+AI PLATFORM ENGINEER — Meridian AI (Remote)
+
+We're hiring an engineer to build and operate the agent platform that powers our
+production AI features.
+
+WHAT YOU'LL DO
+- Design and ship multi-agent systems on frontier LLM APIs (tool use, structured
+  output, orchestration, evals)
+- Own services end to end: TypeScript/Node.js APIs, streaming, observability
+- Harden agent workflows: guardrails, prompt-injection resistance, cost controls
+- Deploy and scale on AWS with Kubernetes and Terraform (EKS, IaC)
+- Build internal React tooling for agent debugging and evaluation
+
+REQUIREMENTS
+- 3+ years backend experience with TypeScript and Node.js
+- Hands-on LLM agent experience: tool use, structured output, prompt caching
+- Experience with MCP or similar tool-integration protocols
+- Kubernetes and Terraform in production; AWS (EKS, S3, IAM)
+- Postgres or similar relational databases
+- CI/CD ownership (GitHub Actions or similar)
+
+NICE TO HAVE
+- Experience writing eval suites for LLM systems
+- gRPC, GraphQL, or event-driven architectures (Kafka)
+- Security review or red-teaming background
