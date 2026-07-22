@@ -68,7 +68,9 @@ Point out `reflections.jsonl` — the agent's write tool, append-only.
 
 ## Act 4 — Resume match (45s) 📄
 
-Upload **`jordan-rivera-resume.txt`** and **`job-description.txt`**. Ask:
+Upload **`jordan-rivera-resume.pdf`** and **`job-description.pdf`** — real PDFs,
+to show off the PDF → text ingestion. (`.txt` versions are here too if you
+prefer.) Ask:
 
 > **How well does my resume match this job?**
 
